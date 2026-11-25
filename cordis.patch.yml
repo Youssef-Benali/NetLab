@@ -1,0 +1,3 @@
+- insert:
+    - id: net-simulator
+      name: '@local/net-simulator'

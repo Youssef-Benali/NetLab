@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="NetLab network topology">
+  <defs>
+    <linearGradient id="g" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#3b82f6"/>
+      <stop offset="1" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#g)"/>
+  <g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 22h10v8H20zM34 34h10v8H34zM20 38h14v8H20z" fill="rgba(255,255,255,.15)"/>
+    <path d="M30 26h7a4 4 0 0 1 4 4v4M27 38v4h7"/>
+  </g>
+  <g fill="#fff">
+    <circle cx="20" cy="22" r="2.4"/>
+    <circle cx="44" cy="34" r="2.4"/>
+    <circle cx="20" cy="46" r="2.4"/>
+  </g>
+</svg>

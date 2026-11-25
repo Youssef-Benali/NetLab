@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "NetLab — Network Simulator",
+    "description": "Drag-and-drop network topology editor with subnets, VLANs, firewall rules, and hop-by-hop reachability simulation."
+  }
+}
