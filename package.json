@@ -15,7 +15,9 @@
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "icon.svg"
+    "icon.svg",
+    "net-sim.html",
+    "README.md"
   ],
   "dsh": {
     "bundle": {
