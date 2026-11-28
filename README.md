@@ -1,6 +1,11 @@
 # NetLab — Network Simulator
 
-A self-contained DeepSeek Harness Web UI plugin for building, saving, and testing network topologies.
+NetLab is a self-contained network topology simulator with two ways to run it:
+
+- **Browser — no installation:** open [net-sim.html](net-sim.html) directly in a modern browser.
+- **DeepSeek Harness plugin:** install this folder as a local plugin in the Harness Web UI.
+
+**Features:**
 
 - Drag-and-drop devices: PC, server, router, L2/L3 switch, firewall, internet.
 - Subnet zones: auto IP assignment, CIDR validation, calculator, split, move, resize, duplicate.
@@ -13,10 +18,33 @@ No build step, dependencies, external fonts, images, or network requests are req
 
 ## Requirements
 
-- A DeepSeek Harness installation with the Web UI.
-- The Harness must expose the root Client slots `main` and `sidebar.panellist`. If an older Harness does not show the NetLab icon after installation, use the standalone HTML file instead.
+### Browser-only use
 
-## Install on another DeepSeek Harness
+- A modern browser (Chrome, Edge, Firefox, or Safari).
+- **No DeepSeek Harness, Node.js, or build step is needed.**
+- For reliable saved projects, serve `net-sim.html` over HTTP(S) or use a hosted copy. Some browsers restrict `localStorage` when the file is opened via `file://`.
+
+### DeepSeek Harness plugin use (optional)
+
+- A DeepSeek Harness installation with the Web UI.
+- The Harness must expose the root Client slots `main` and `sidebar.panellist`. If an older Harness does not show the NetLab icon after installation, use `net-sim.html` in a browser instead.
+
+## Use directly in a browser
+
+1. Clone or download this repository.
+2. Open `net-sim.html` by double-clicking it, or drag it into a browser window.
+3. Optionally, host the file on GitHub Pages, Netlify, Cloudflare Pages, or any static web server.
+
+For a quick local HTTP server:
+
+```powershell
+cd "C:\path\to\this\repository"
+python -m http.server 8080
+```
+
+Then open `http://localhost:8080/net-sim.html`.
+
+## Optional: install as a DeepSeek Harness plugin
 
 1. Copy or clone this repository folder to the other computer. This repository root **is** the installable plugin bundle.
 2. Open DeepSeek Harness.
@@ -40,13 +68,9 @@ No `npm install`, build command, or network access is needed for installation.
 
 ## Where saved projects live
 
-- Automatic drafts and named projects are stored in the browser's `localStorage` for the current DSH origin/profile.
+- Automatic drafts and named projects are stored in the browser's `localStorage` for the current origin. A `file://` page, a local server, a hosted page, and the Harness Web UI are separate stores.
 - They are **not** part of this repository and do not travel automatically to another computer.
-- To move a topology between Harnesses or browsers, use **Import / export → Topology JSON**, then **Import JSON** on the other installation.
-
-## Standalone version
-
-`net-sim.html` is the same interface as one self-contained HTML file. Open it directly in a browser if the plugin cannot be installed in an older Harness.
+- To move a topology between browsers or Harnesses, use **Import / export → Topology JSON**, then **Import JSON** on the other installation.
 
 ## Push this repository to GitHub
 
@@ -71,11 +95,12 @@ GitHub will ask for authentication. Use a personal access token or SSH (`git@git
 
 ```text
 .
+├── net-sim.html         # Standalone browser build (no Harness required)
 ├── client.js            # Client plugin + full NetLab UI
 ├── index.js             # Host half of the bundle
 ├── cordis.patch.yml     # Bundle plugin row
 ├── package.json         # DSH bundle manifest
 ├── locale/en.json       # Plugin Manager title/description
 ├── icon.svg             # Plugin icon
-└── net-sim.html         # Standalone single-file build
+└── README.md
 ```
